@@ -34,8 +34,8 @@ html, body {
 @media (max-width: 1279px) { .ms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 959px)  { .ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 카카오 애드핏 300x250 광고 15개: 페이지 맨 아래, 가운데 정렬로 나란히.
-   넓은 화면에선 한 줄에 5개(3줄), 좁아지면 줄 수가 늘고 휴대폰에선 세로로 쌓여요.
+/* 카카오 애드핏 300x250 광고 4개: 페이지 맨 아래, 가운데 정렬로 나란히.
+   넓은 화면에선 한 줄에 4개, 좁아지면 줄 수가 늘고 휴대폰에선 세로로 쌓여요.
    광고가 오지 않은 칸은 접혀서, 채워진 광고끼리 빈틈 없이 가운데로 모여요. */
 .ms-ad-list {
   display: flex;
@@ -43,16 +43,16 @@ html, body {
   justify-content: center;
   align-items: flex-start;
   gap: 20px;
-  max-width: 1580px; /* 300 × 5 + 20 × 4 */
+  max-width: 1260px; /* 300 × 4 + 20 × 3 */
   margin: 28px auto 32px;
 }
 .ms-ad-slot {
   width: 300px;
   overflow: hidden;
 }
-.ms-ad-slot:not(:has(ins.kakao_ad_area)),
-.ms-ad-slot:has(ins.kakao_ad_area[style*="display: none"]),
-.ms-ad-slot:has(ins.kakao_ad_area[style*="display:none"]) {
+/* 애드핏이 광고를 못 받았다고 알려 준 칸(onfail)만 접어요.
+   ins의 display:none을 보고 숨기면 애드핏이 "상위 요소가 숨겨짐"으로 보고 광고를 아예 안 내보내요. */
+.ms-ad-slot.is-empty {
   display: none;
 }
 
