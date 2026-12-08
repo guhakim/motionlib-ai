@@ -26,20 +26,22 @@ export default function Home() {
         activeCategory={activeCategory} setActiveCategory={setActiveCategory}
       />
       <div className="ms-grid-container">
-        {visible.length === 0 ? (
-          <p className="ms-empty">No templates in this category yet.</p>
-        ) : (
-          <div className="ms-grid">
-            {visible.map(tpl => <MotionsitesTemplateCard key={tpl.id} tpl={tpl} />)}
+        {visible.length === 0 && <p className="ms-empty">No templates in this category yet.</p>}
+        {/* 300x250 광고 4개를 카드 두 줄 바로 아래에 둬요. 첫 화면에서 보여야 노출로 잡혀 수익이 나요.
+            카드는 order를 짝수(0, 2, 4…)로 주고, 광고 줄은 화면 폭에 맞는 홀수 order로 끼워 넣어요(globals.css의 .ms-ad-row). */}
+        <div className="ms-grid">
+          {visible.map((tpl, i) => (
+            <div key={tpl.id} className="ms-grid-item" style={{ order: i * 2 }}>
+              <MotionsitesTemplateCard tpl={tpl} />
+            </div>
+          ))}
+          <div className="ms-ad-row">
+            <KakaoAdfitList />
           </div>
-        )}
+        </div>
       </div>
       <MotionsitesBackgroundsSection />
       <MotionsitesAcademySection />
-      {/* 페이지 맨 아래에 300x250 광고 4개 */}
-      <div className="ms-grid-container">
-        <KakaoAdfitList />
-      </div>
     </div>
   );
 }

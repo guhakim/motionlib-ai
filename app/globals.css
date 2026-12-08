@@ -34,7 +34,15 @@ html, body {
 @media (max-width: 1279px) { .ms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 959px)  { .ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 카카오 애드핏 300x250 광고 4개: 페이지 맨 아래, 가운데 정렬로 나란히.
+/* 광고 줄은 카드 두 줄 바로 아래에 와요. 카드 order는 0, 2, 4…라서
+   한 줄 카드 수가 n이면 광고 줄 order를 4n-1로 주면 카드 2n개 뒤에 들어가요. */
+.ms-grid-item { min-width: 0; }
+.ms-ad-row { grid-column: 1 / -1; order: 19; }
+@media (max-width: 1599px) { .ms-ad-row { order: 15; } }
+@media (max-width: 1279px) { .ms-ad-row { order: 11; } }
+@media (max-width: 959px)  { .ms-ad-row { order: 7; } }
+
+/* 카카오 애드핏 300x250 광고 4개: 카드 두 줄 아래, 가운데 정렬로 나란히.
    넓은 화면에선 한 줄에 4개, 좁아지면 줄 수가 늘고 휴대폰에선 세로로 쌓여요.
    광고가 오지 않은 칸은 접혀서, 채워진 광고끼리 빈틈 없이 가운데로 모여요. */
 .ms-ad-list {
@@ -44,7 +52,7 @@ html, body {
   align-items: flex-start;
   gap: 20px;
   max-width: 1260px; /* 300 × 4 + 20 × 3 */
-  margin: 28px auto 32px;
+  margin: 10px auto;
 }
 .ms-ad-slot {
   width: 300px;
@@ -137,6 +145,7 @@ html, body {
 
 @media (max-width: 768px) {
   .ms-grid { grid-template-columns: minmax(0, 1fr); }
+  .ms-ad-row { order: 3; }
   .ms-grid-container { padding-left: 16px; padding-right: 16px; }
   /* nav links don't fit next to the logo and actions on phones */
   .ms-nav-links { display: none !important; }
